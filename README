@@ -1,0 +1,434 @@
+# 💪 AI Gym Tracker Agent
+
+An AI-powered personal fitness coach built using Python, Streamlit, Google Gemini API, and SQLite.
+
+This project helps users:
+- Track workouts
+- Track meals
+- Estimate calories/macros
+- Chat with an AI fitness coach
+- Store fitness history
+- Generate AI-powered daily summaries
+- View analytics dashboards
+
+Currently, the application runs completely locally on localhost.
+
+---
+
+# 🚀 Features
+
+## ✅ AI Gym Coach
+- Chat naturally with AI
+- Get workout suggestions
+- Get diet recommendations
+- Motivational fitness coaching
+
+---
+
+## ✅ Smart Workout Detection
+Automatically detects workout-related messages.
+
+Example:
+```text
+Today I trained chest and triceps
+```
+
+Automatically saved as workout history.
+
+---
+
+## ✅ Smart Meal Detection
+Automatically detects meal-related messages.
+
+Example:
+```text
+I ate 5 eggs and rice
+```
+
+Automatically saved as meal history.
+
+---
+
+## ✅ Nutrition Tracking
+AI estimates:
+- Calories
+- Protein
+- Carbs
+- Fats
+
+Using Google Gemini AI.
+
+---
+
+## ✅ Persistent Memory
+Stores:
+- Chat history
+- Workout history
+- Meal history
+
+Using SQLite database.
+
+---
+
+## ✅ Daily AI Summary
+Generate intelligent daily fitness summaries including:
+- Workout feedback
+- Diet feedback
+- Recovery suggestions
+- Improvement recommendations
+
+---
+
+## ✅ Analytics Dashboard
+Visual dashboard with:
+- Total workouts
+- Total calories
+- Protein tracking
+- Calories charts
+- Nutrition analytics
+
+---
+
+# 🛠 Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend language |
+| Streamlit | UI Dashboard |
+| Google Gemini API | AI Responses |
+| SQLite | Local Database |
+| Plotly | Charts & Analytics |
+| Pandas | Data Processing |
+| python-dotenv | Environment Variables |
+
+---
+
+# 📂 Project Structure
+
+```text
+Gym_Tracker_AI/
+│
+├── app.py
+├── requirements.txt
+├── .env
+│
+├── database/
+│   ├── gym_tracker.db
+│   └── db.py
+│
+├── services/
+│   ├── gemini_service.py
+│   ├── memory_service.py
+│   └── coach_service.py
+│
+├── data/
+│
+├── prompts/
+│   └── coach_prompt.txt
+│
+└── utils/
+```
+
+---
+
+# ⚙️ Prerequisites
+
+Before running the project, install:
+
+## 1. Python
+Download:
+https://www.python.org/downloads/
+
+Recommended Version:
+```text
+Python 3.11+
+```
+
+IMPORTANT:
+During installation enable:
+
+```text
+☑ Add Python to PATH
+```
+
+---
+
+## 2. VS Code
+Download:
+https://code.visualstudio.com/
+
+Recommended Extensions:
+- Python
+- Pylance
+
+---
+
+# 🔑 Gemini API Setup
+
+## Step 1
+Get Gemini API key from:
+
+https://makersuite.google.com/app/apikey
+
+---
+
+## Step 2
+Create `.env` file in project root.
+
+Add:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+Example:
+
+```env
+GEMINI_API_KEY=AIzaSyXXXXXX
+```
+
+---
+
+# 📦 Installation Guide
+
+## Step 1 — Clone Repository
+
+```bash
+git clone <your-github-repo-url>
+```
+
+---
+
+## Step 2 — Open Project Folder
+
+```bash
+cd Gym_Tracker_AI
+```
+
+---
+
+## Step 3 — Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+---
+
+## Step 4 — Activate Virtual Environment
+
+### Windows PowerShell
+
+```bash
+.\venv\Scripts\activate
+```
+
+---
+
+## Step 5 — Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# ▶️ Run Application
+
+Run:
+
+```bash
+streamlit run app.py
+```
+
+Open browser:
+
+```text
+http://localhost:8501
+```
+
+---
+
+# 💬 Usage Examples
+
+## Workout Logging
+
+```text
+Today I trained chest and triceps
+```
+
+Automatically saved as workout.
+
+---
+
+## Meal Logging
+
+```text
+I ate 5 eggs and rice
+```
+
+Automatically saved with:
+- Calories
+- Protein
+- Carbs
+- Fats
+
+---
+
+## AI Fitness Questions
+
+```text
+Suggest beginner leg workout
+```
+
+```text
+How can I lose belly fat?
+```
+
+---
+
+# 📊 Analytics Dashboard
+
+Features:
+- Workout metrics
+- Calories tracking
+- Protein tracking
+- Nutrition charts
+- Fitness insights
+
+---
+
+# 🧠 AI Memory System
+
+The AI remembers:
+- Previous chats
+- Workouts
+- Meals
+- Nutrition history
+
+Using:
+- SQLite database
+- Conversation history
+- Structured logging
+
+---
+
+# 🗄 Database Tables
+
+## chat_history
+
+Stores:
+- user messages
+- AI responses
+
+---
+
+## workouts
+
+Stores:
+- workout logs
+
+---
+
+## meals
+
+Stores:
+- meal logs
+- calories
+- protein
+- carbs
+- fats
+
+---
+
+# 🔥 Current MVP Features
+
+## Completed
+- [x] Streamlit UI
+- [x] Gemini AI Integration
+- [x] AI Chat Coach
+- [x] SQLite Database
+- [x] Persistent Memory
+- [x] Smart Workout Detection
+- [x] Smart Meal Detection
+- [x] Nutrition Tracking
+- [x] Daily Summary
+- [x] Analytics Dashboard
+- [x] Charts & Graphs
+
+---
+
+# 🚀 Future Upgrades
+
+## Planned Features
+- [ ] Weight tracking
+- [ ] BMI calculator
+- [ ] Fitness scoring
+- [ ] Image upload analysis
+- [ ] Meal image recognition
+- [ ] Body progress photos
+- [ ] WhatsApp integration
+- [ ] Voice assistant
+- [ ] Notifications/reminders
+- [ ] Advanced AI memory
+- [ ] Multi-agent system
+
+---
+
+# 🔐 Security Notes
+
+## Never Upload:
+- `.env`
+- API keys
+- Database credentials
+
+---
+
+## Add `.gitignore`
+
+Create `.gitignore` file:
+
+```gitignore
+venv/
+.env
+__pycache__/
+database/gym_tracker.db
+```
+
+---
+
+# 📈 Learning Outcomes
+
+This project teaches:
+- Python development
+- AI integration
+- Streamlit dashboards
+- Database management
+- AI memory systems
+- Analytics dashboards
+- API integration
+- MVP architecture
+
+---
+
+# 🤝 Contributing
+
+Pull requests are welcome.
+
+For major changes:
+- open an issue first
+- discuss proposed changes
+
+---
+
+# 📜 License
+
+This project is for educational and personal use.
+
+---
+
+# 👨‍💻 Author
+
+Built by Srivathsava Vaddepally
+
+AI-powered personal fitness tracking assistant using Gemini AI.
