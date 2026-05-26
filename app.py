@@ -7,7 +7,8 @@ from services.coach_service import (
     estimate_meal_nutrition
 )
 
-from services.memory_service import detect_workout, detect_meal
+from services.memory_service import detect_workout, detect_meal, detect_weight
+from database.db import save_weight, get_weights
 
 import pandas as pd
 import plotly.express as px
@@ -45,6 +46,7 @@ page = st.sidebar.radio(
         "Meal History",
         "Daily Summary",
         "Analytics Dashboard",
+        "Weight Tracker"
     ]
 )
 
@@ -109,6 +111,15 @@ if page == "AI Coach Chat":
 
         # Save chat
         save_chat(user_input, response)
+
+        # --------------------------------
+        # WEIGHT DETECTION
+        # --------------------------------
+
+        weight = detect_weight(user_input)
+
+        if weight:
+            save_weight(weight)
 
 # ====================================
 # WORKOUT PAGE
@@ -289,3 +300,70 @@ elif page == "Analytics Dashboard":
 
     else:
         st.info("No meal data available.")
+
+# ====================================
+# WEIGHT TRACKER PAGE
+# ====================================
+
+elif page == "Weight Tracker":
+
+    st.title("⚖ Weight Tracker")
+
+    weights = get_weights()
+
+    if weights:
+
+        weight_values = [w[0] for w in weights]
+
+        latest_weight = weight_values[-1]
+
+        st.metric(
+            label="Current Weight",
+            value=f"{latest_weight} kg"
+        )
+
+        # ====================================
+        # BMI CALCULATOR
+        # ====================================
+
+        st.subheader("📏 BMI Calculator")
+
+        height = st.number_input(
+            "Enter your height (in meters)",
+            min_value=1.0,
+            max_value=2.5,
+            value=1.75
+        )
+
+        bmi = latest_weight / (height ** 2)
+
+        st.metric(
+            label="Your BMI",
+            value=round(bmi, 2)
+        )
+
+        # ====================================
+        # WEIGHT CHART
+        # ====================================
+
+        st.subheader("📈 Weight Progress")
+
+        df = pd.DataFrame({
+            "Entry": list(range(1, len(weight_values)+1)),
+            "Weight": weight_values
+        })
+
+        chart = px.line(
+            df,
+            x="Entry",
+            y="Weight",
+            title="Weight Progress"
+        )
+
+        st.plotly_chart(
+            chart,
+            use_container_width=True
+        )
+
+    else:
+        st.info("No weight records found.")

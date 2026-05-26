@@ -49,6 +49,17 @@ CREATE TABLE IF NOT EXISTS meals (
 )
 """)
 
+# ==========================================
+# WEIGHT TABLE
+# ==========================================
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS weight_logs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    weight REAL
+)
+""")
+
 # Save changes
 conn.commit()
 
@@ -150,3 +161,32 @@ def get_meals():
     )
 
     return cursor.fetchall()
+
+# ==========================================
+# WEIGHT FUNCTIONS
+# ==========================================
+
+def save_weight(weight):
+
+    cursor.execute(
+        """
+        INSERT INTO weight_logs (weight)
+        VALUES (?)
+        """,
+        (weight,)
+    )
+
+    conn.commit()
+
+
+def get_weights():
+
+    cursor.execute(
+        """
+        SELECT weight
+        FROM weight_logs
+        """
+    )
+
+    return cursor.fetchall()
+
